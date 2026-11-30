@@ -963,6 +963,7 @@ const v236Host = el('div', {}, [
   el('div', { role: 'tooltip' }, ['Applies to messages sent after this turn']),
   el('button', { 'aria-label': 'Switch to RTL text direction' }),
   el('button', { title: 'Enable Word Wrap (Alt+Z)' }),
+  el('div', {}, ['You are subscribed to the best Google AI plan.']),
 ]);
 rootEl.appendChild(v236Host);
 capturedObserver.cb([{ type: 'childList', target: rootEl, addedNodes: [v236Host] }]);
@@ -984,6 +985,7 @@ checkEq('v236WaitingOnSub', v236Host.children[10].textContent, '等待 1 个子�
 checkEq('v236AppliesAfterTurn', v236Host.children[11].textContent, '适用于本轮之后发送的消息');
 checkEq('v236RtlAria', v236Host.children[12].getAttribute('aria-label'), '切换为从右到左（RTL）文本方向');
 checkEq('v236WordWrapTitle', v236Host.children[13].getAttribute('title'), '启用自动换行 (Alt+Z)');
+checkEq('v236BestGoogleAiPlan', v236Host.children[14].textContent, '您已订阅最高级别的 Google AI 计划。');
 
 // Optional main-process verification when --dist-dir is provided (e.g. built from real ASAR)
 if (distDir) {

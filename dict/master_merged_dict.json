@@ -6958,5 +6958,8 @@
   "Pause this agent; it keeps its place and streams. Resume to continue.": "暂停此智能体（保留当前进度与输出流，恢复后可继续）。",
   "Resume this agent where it paused": "从暂停处恢复此智能体",
   "Resume it to see its git changes.": "恢复后即可查看其 Git 变更。",
-  "View plan": "查看计划"
+  "View plan": "查看计划",
+  "Your Plan: Google AI Ultra": "您的计划：Google AI Ultra",
+  "You are subscribed to the best Google AI plan.": "您已订阅最高级别的 Google AI 计划。",
+  "You are subscribed to the best Google AI plan": "您已订阅最高级别的 Google AI 计划"
 }
