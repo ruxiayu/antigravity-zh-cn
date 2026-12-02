@@ -987,6 +987,113 @@ checkEq('v236RtlAria', v236Host.children[12].getAttribute('aria-label'), '切换
 checkEq('v236WordWrapTitle', v236Host.children[13].getAttribute('title'), '启用自动换行 (Alt+Z)');
 checkEq('v236BestGoogleAiPlan', v236Host.children[14].textContent, '您已订阅最高级别的 Google AI 计划。');
 
+// v2.37.0 Post-Onboarding Terms Modal (exact React multi-text-node DOM) & new UI checks
+const obItem1 = el('span', {}, ['Customize your experience across the agent, plugins, and product from the settings and marketplace. We won\u2019t show you ads or let advertisers influence what ', 'Antigravity', ' says.']);
+const obItem2 = el('span', {}, ['Automated safeguards help to protect your conversations from insecure or unsafe content. That being said, users should be aware of potential agentic risks, including data exfiltration.']);
+const obItem3 = el('span', {}, ['Antigravity', '\u2019s agents are powerful and will help you get a lot done better and faster than before, but still make sure to verify the actions taken by the agent.']);
+const obChk1Title = el('span', { class: 'font-medium' }, ['Help us improve Antigravity.']);
+const obChk1Label = el('span', {}, [
+  obChk1Title,
+  ' ',
+  'Allow Google to collect and use your Interactions data, subject to the',
+  ' ',
+  el('a', {}, ['Google ', 'Antigravity', ' Terms of Service']),
+  ' ',
+  'and',
+  ' ',
+  el('a', {}, ['Google Privacy Policy']),
+  '. You can control this from your settings at any point.',
+]);
+const obChk2Title = el('span', { class: 'font-medium' }, ['Stay up to date.']);
+const obChk2Label = el('span', {}, [
+  obChk2Title,
+  ' ',
+  'Sign up for newsletters, tips and tricks, and other notifications about ',
+  'Antigravity',
+  '.',
+]);
+const obTelOffP = el('p', {}, ['Telemetry is turned off for your account. ', 'Antigravity', ' does not collect any of your prompts, content, or model responses but will still collect general usage patterns (e.g., feature adoption, active user counts).']);
+const obGcpH2 = el('h2', {}, ['Terms of Service & Data Use']);
+const obGcpP1 = el('p', {}, ['AI coding agents are known to have certain security risks, including autonomous code execution, data exfiltration, prompt injection and supply chain risks. Ensure that you monitor and verify all actions taken by the agent.']);
+const obGcpP2 = el('p', {}, ['Antigravity', ' does not collect any of your prompts, content, or model responses but does collect general usage patterns such as feature adoption and active user counts (\u201cproduct analytics\u201d). Telemetry data will be handled in accordance with the Google Privacy Policy.']);
+const obGcpTerms = el('p', {}, ['Terms and Privacy:']);
+const obGcpPrivacy = el('li', {}, [el('a', {}, ['Privacy Notice', ' ']), '(excluding product analytics data)']);
+
+const v237SidePaneTitle = el('div', {}, ['Side Pane UI Available']);
+const v237SidePaneSub = el('div', {}, ['Stream and control ', 'Figma', ' directly in the side pane.']);
+const v237McpErr = el('div', { 'data-testid': 'mcp-app-view-error' }, ['Could not load the app view: ', 'Network error']);
+const v237SendNow = el('span', {}, [
+  'Messages now send immediately. Configure in',
+  ' ',
+  el('span', {}, [el('button', {}, ['settings']), '.']),
+]);
+const v237PlanPro = el('span', {}, ['Higher limits on AI Pro']);
+const v237PlanTrial = el('span', {}, ['Start paid Pro for Argon & Neon']);
+const v237Shortcuts = el('span', {}, [
+  'Inspect live bindings or record custom key chords filtered to',
+  ' ',
+  el('code', {}, ['antigravity.']),
+  ' ',
+  'commands.',
+]);
+const v237CookieClear = el('span', {}, ['Clearing cookies and site data for ', 'example.com', ' may sign you out of this site.']);
+const v237SiteCleared = el('span', {}, ['Site data cleared for ', 'example.com', '.']);
+const v237SshNoHosts = el('p', {}, ['No hosts in ', '~/.ssh/config', ' yet. Type one above.']);
+
+const v237Host = el('div', { 'data-testid': 'post-onboarding-terms-body' }, [
+  el('h2', {}, ['One last thing before getting started\u2026']),
+  el('p', {}, ['A few things to know, and a couple settings to review.']),
+  obItem1,
+  obItem2,
+  obItem3,
+  obChk1Label,
+  obChk2Label,
+  obTelOffP,
+  obGcpH2,
+  obGcpP1,
+  obGcpP2,
+  obGcpTerms,
+  obGcpPrivacy,
+  v237SidePaneTitle,
+  v237SidePaneSub,
+  v237McpErr,
+  v237SendNow,
+  v237PlanPro,
+  v237PlanTrial,
+  v237Shortcuts,
+  v237CookieClear,
+  v237SiteCleared,
+  v237SshNoHosts,
+]);
+rootEl.appendChild(v237Host);
+capturedObserver.cb([{ type: 'childList', target: rootEl, addedNodes: [v237Host] }]);
+
+checkEq('obHeading', v237Host.children[0].textContent, '开始前的最后一步…');
+checkEq('obSubtitle', v237Host.children[1].textContent, '请先了解几项说明，并确认以下常用设置。');
+checkEq('obItem1', obItem1.textContent, '您可以在设置和市场中自定义智能体、插件和产品的使用体验。我们不会向您展示广告，也不会让广告商影响 Antigravity 的回复内容。');
+checkEq('obItem2', obItem2.textContent, '自动化安全防护机制有助于保护您的对话免受不安全或有害内容侵害。尽管如此，用户仍需留意潜在的智能体风险，包括数据泄露。');
+checkEq('obItem3', obItem3.textContent, 'Antigravity 的智能体功能强大，可助您比以往更高效、更出色地完成任务，但仍请务必核实智能体执行的各项操作。');
+checkEq('obChk1Title', obChk1Title.textContent, '帮助我们改进 Antigravity。');
+checkEq('obChk1Label', obChk1Label.textContent, '帮助我们改进 Antigravity。 允许 Google 收集并使用您的交互数据，具体遵循 Google Antigravity 服务条款 以及 Google 隐私政策。您可以随时在设置中进行调整。');
+checkEq('obChk2Title', obChk2Title.textContent, '获取最新动态。');
+checkEq('obChk2Label', obChk2Label.textContent, '获取最新动态。 订阅有关 Antigravity 的新闻资讯、使用技巧及其他通知。');
+checkEq('obTelOffP', obTelOffP.textContent, '您的账户已关闭遥测功能。 Antigravity 不会收集您的任何提示词、内容或模型回复，但仍会收集常规使用模式数据（例如功能采用情况、活跃用户数等）。');
+checkEq('obGcpH2', obGcpH2.textContent, '服务条款与数据使用');
+checkEq('obGcpP1', obGcpP1.textContent, 'AI 编程智能体存在一定的安全风险，包括自主执行代码、数据泄露、提示词注入及供应链风险。请务必全程监控并核实智能体执行的各项操作。');
+checkEq('obGcpP2', obGcpP2.textContent, 'Antigravity 不会收集您的任何提示词、内容或模型回复，但会收集常规使用模式数据，例如功能采用情况和活跃用户数（“产品分析数据”）。遥测数据将依据 Google 隐私政策进行处理。');
+checkEq('obGcpTerms', obGcpTerms.textContent, '条款与隐私：');
+checkEq('obGcpPrivacy', obGcpPrivacy.textContent, '隐私声明 （不含产品分析数据）');
+checkEq('v237SidePaneTitle', v237SidePaneTitle.textContent, '侧边栏界面可用');
+checkEq('v237SidePaneSub', v237SidePaneSub.textContent, '在侧边栏中直接查看并控制 Figma。');
+checkEq('v237McpErr', v237McpErr.textContent, '无法加载应用视图：Network error');
+checkEq('v237SendNow', v237SendNow.textContent, '消息现已改为立即发送，可前往 设置 中配置。');
+checkEq('v237PlanPro', v237PlanPro.textContent, '升级 AI Pro 享更高额度');
+checkEq('v237PlanTrial', v237PlanTrial.textContent, '开通付费 Pro 畅享 Argon 与 Neon');
+checkEq('v237Shortcuts', v237Shortcuts.textContent, '查看实时按键绑定或录制筛选为 antigravity. 命令的自定义组合键。');
+checkEq('v237CookieClear', v237CookieClear.textContent, '清除 example.com 的 Cookie 和网站数据可能会导致您退出该网站的登录状态。');
+checkEq('v237SiteCleared', v237SiteCleared.textContent, '已清除网站数据： example.com。');
+checkEq('v237SshNoHosts', v237SshNoHosts.textContent, '当前 ~/.ssh/config 中尚无主机配置，请在上方直接输入。');
+
 // Optional main-process verification when --dist-dir is provided (e.g. built from real ASAR)
 if (distDir) {
   const updaterExpectations = blockAutoUpdate
@@ -1025,6 +1132,7 @@ if (distDir) {
         '<button id="stop">停止</button><button id="resume" title="允许智能体再次使用此 Mac。已停止的任务不会重新启动。">再次允许</button>',
       ],
     ],
+    'loadingOverlay.js': ["minimize: '最小化'", "maximize: '最大化'", "close: '关闭'"],
   };
   for (const [rel, needles] of Object.entries(optionalV233Modules)) {
     const full = path.join(distDir, rel);

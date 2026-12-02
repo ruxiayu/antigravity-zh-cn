@@ -745,6 +745,21 @@
     if ((m = /^Step\s+([0-9]+)\s+of\s+([0-9]+)$/i.exec(normTrimmed))) {
       return replaceTrimmed(str, trimmed, '第 ' + m[1] + ' / ' + m[2] + ' 步');
     }
+    if ((m = /^Help\s+us\s+improve\s+(.+?)\.?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '帮助我们改进 ' + m[1] + '。');
+    }
+    if ((m = /^Sign\s+up\s+for\s+newsletters,\s*tips\s+and\s+tricks,\s*and\s+other\s+notifications\s+about\s+(.+?)\.?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '订阅有关 ' + m[1] + ' 的新闻资讯、使用技巧及其他通知。');
+    }
+    if ((m = /^Stream\s+and\s+control\s+(.+?)\s+directly\s+in\s+the\s+side\s+pane\.?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '在侧边栏中直接查看并控制 ' + m[1] + '。');
+    }
+    if ((m = /^Could\s+not\s+load\s+the\s+app\s+view:\s*(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '无法加载应用视图：' + m[1]);
+    }
+    if ((m = /^Couldn't\s+connect\s+to\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '无法连接到 ' + m[1]);
+    }
 
     // 4.9 内置技能描述前缀兜底（防止长文本截断或换行差异导致漏译）
     if (/^Comprehensive guide and reference for the Antigravity Customization System\./i.test(collapsed)) {
@@ -1084,6 +1099,123 @@
       }
       if (trimmed === 'Please verify your account to continue using') {
         node.nodeValue = replaceTrimmed(original, trimmed, '请先验证您的账户以继续使用');
+        return true;
+      }
+      if (trimmed === 'says.' && /influence what|广告商影响/i.test(parentText)) {
+        node.nodeValue = replaceTrimmed(original, trimmed, '的回复内容。');
+        return true;
+      }
+      if (normalizeLookupKey(trimmed) === "'s agents are powerful and will help you get a lot done better and faster than before, but still make sure to verify the actions taken by the agent.") {
+        node.nodeValue = ' 的智能体功能强大，可助您比以往更高效、更出色地完成任务，但仍请务必核实智能体执行的各项操作。';
+        return true;
+      }
+      if (trimmed === 'Sign up for newsletters, tips and tricks, and other notifications about') {
+        node.nodeValue = replaceTrimmed(original, trimmed, '订阅有关');
+        let sib = node.nextSibling;
+        while (sib && sib.nodeType === 3 && !sib.nodeValue.trim()) sib = sib.nextSibling;
+        if (sib && sib.nodeType === 3 && sib.nextSibling && sib.nextSibling.nodeType === 3 && sib.nextSibling.nodeValue.trim() === '.') {
+          sib.nextSibling.nodeValue = ' 的新闻资讯、使用技巧及其他通知。';
+        }
+        return true;
+      }
+      if (trimmed === 'Stream and control' && /directly in the side pane|在侧边栏中直接/i.test(parentText)) {
+        node.nodeValue = replaceTrimmed(original, trimmed, '在侧边栏中直接查看并控制');
+        return true;
+      }
+      if (trimmed === 'directly in the side pane.' && /Stream and control|在侧边栏中直接/i.test(parentText)) {
+        node.nodeValue = '。';
+        return true;
+      }
+      if (trimmed === 'Could not load the app view:') {
+        node.nodeValue = '无法加载应用视图：';
+        return true;
+      }
+      if (trimmed === 'settings' && el.tagName === 'BUTTON' && el.closest('span') &&
+          el.parentElement && el.parentElement.parentElement &&
+          /Messages now send immediately|消息现已改为立即发送/i.test(el.parentElement.parentElement.textContent || '')) {
+        node.nodeValue = replaceTrimmed(original, trimmed, '设置');
+        if (el.nextSibling && el.nextSibling.nodeType === 3 && el.nextSibling.nodeValue.trim() === '.') {
+          el.nextSibling.nodeValue = ' 中配置。';
+        }
+        return true;
+      }
+      if (trimmed === 'Inspect live bindings or record custom key chords filtered to') {
+        node.nodeValue = replaceTrimmed(original, trimmed, '查看实时按键绑定或录制筛选为');
+        return true;
+      }
+      if (trimmed === 'commands.' && /antigravity\.|filtered to|筛选为/i.test(parentText)) {
+        node.nodeValue = replaceTrimmed(original, trimmed, '命令的自定义组合键。');
+        return true;
+      }
+      if (trimmed === 'Clearing cookies and site data for') {
+        node.nodeValue = replaceTrimmed(original, trimmed, '清除');
+        return true;
+      }
+      if (trimmed === 'may sign you out of this site.' && /Clearing cookies|清除/i.test(parentText)) {
+        node.nodeValue = replaceTrimmed(original, trimmed, '的 Cookie 和网站数据可能会导致您退出该网站的登录状态。');
+        return true;
+      }
+      if (trimmed === 'Site data cleared for') {
+        node.nodeValue = replaceTrimmed(original, trimmed, '已清除网站数据：');
+        let sib = node.nextSibling;
+        while (sib && sib.nodeType === 3 && !sib.nodeValue.trim()) sib = sib.nextSibling;
+        if (sib && sib.nextSibling && sib.nextSibling.nodeType === 3 && sib.nextSibling.nodeValue.trim() === '.') {
+          sib.nextSibling.nodeValue = '。';
+        }
+        return true;
+      }
+      if (trimmed === 'Could not clear site data for') {
+        node.nodeValue = replaceTrimmed(original, trimmed, '无法清除网站数据：');
+        let sib = node.nextSibling;
+        while (sib && sib.nodeType === 3 && !sib.nodeValue.trim()) sib = sib.nextSibling;
+        if (sib && sib.nextSibling && sib.nextSibling.nodeType === 3 && sib.nextSibling.nodeValue.trim() === '.') {
+          sib.nextSibling.nodeValue = '。';
+        }
+        return true;
+      }
+      if (trimmed === "Couldn't delete cookies for") {
+        node.nodeValue = replaceTrimmed(original, trimmed, '无法删除');
+        return true;
+      }
+      if (trimmed === '. Try again.' && /delete cookies|无法删除/i.test(parentText)) {
+        node.nodeValue = replaceTrimmed(original, trimmed, ' 的 Cookie，请重试。');
+        return true;
+      }
+      if (normalizeLookupKey(trimmed) === 'No sites match "') {
+        node.nodeValue = replaceTrimmed(original, trimmed, '未找到匹配“');
+        let sib = node.nextSibling;
+        while (sib && sib.nodeType === 3 && !sib.nodeValue.trim()) sib = sib.nextSibling;
+        if (sib && sib.nextSibling && sib.nextSibling.nodeType === 3 && normalizeLookupKey(sib.nextSibling.nodeValue.trim()) === '".') {
+          sib.nextSibling.nodeValue = '”的网站。';
+        }
+        return true;
+      }
+      if (normalizeLookupKey(trimmed) === 'No messages matching "') {
+        node.nodeValue = replaceTrimmed(original, trimmed, '未找到匹配“');
+        let sib = node.nextSibling;
+        while (sib && sib.nodeType === 3 && !sib.nodeValue.trim()) sib = sib.nextSibling;
+        if (sib && sib.nextSibling && sib.nextSibling.nodeType === 3) {
+          const tail = normalizeLookupKey(sib.nextSibling.nodeValue.trim());
+          if (tail === '".') {
+            sib.nextSibling.nodeValue = '”的消息。';
+          } else if (tail === '"') {
+            sib.nextSibling.nodeValue = '”的消息';
+          } else if (tail === '" in loaded messages.') {
+            sib.nextSibling.nodeValue = '”的已加载消息。';
+          }
+        }
+        return true;
+      }
+      if (trimmed === 'in loaded messages.' && /No messages matching|未找到匹配/i.test(parentText)) {
+        node.nodeValue = replaceTrimmed(original, trimmed, '的已加载消息。');
+        return true;
+      }
+      if (trimmed === 'No hosts in') {
+        node.nodeValue = replaceTrimmed(original, trimmed, '当前');
+        return true;
+      }
+      if (trimmed === 'yet. Type one above.' && /No hosts in|当前/i.test(parentText)) {
+        node.nodeValue = replaceTrimmed(original, trimmed, '中尚无主机配置，请在上方直接输入。');
         return true;
       }
     }

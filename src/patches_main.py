@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from typing import Callable
 
-PATCH_VERSION = "2.36.1"
+PATCH_VERSION = "2.37.0"
 REPO_URL = "https://github.com/ruxiayu/antigravity-zh-cn"
 
 PRELOAD_MARKERS = (
@@ -195,6 +195,7 @@ const contextMenuDict = {
     'Fork in New Git Worktree': '在新建 Git 工作树中创建分支对话',
     'Remove from Recent': '从最近记录中移除',
     'Pin / Unpin Conversation': '置顶 / 取消置顶会话',
+    'Hide from Sidebar': '从侧边栏隐藏',
     'Reset Zoom': '重置缩放',
     'Create Project': '创建项目',
     'Open Command Palette': '打开命令面板',
@@ -424,6 +425,11 @@ REPLACEMENT_TABLES = {
     ],
     "browserStream/capturePage.js": [
         ("<title>Browser Stream Capture</title>", "<title>浏览器流采集</title>"),
+    ],
+    "loadingOverlay.js": [
+        ("minimize: 'Minimize',", "minimize: '最小化',"),
+        ("maximize: 'Maximize',", "maximize: '最大化',"),
+        ("close: 'Close',", "close: '关闭',"),
     ],
 }
 
@@ -1278,6 +1284,7 @@ def patch_table_modules(dist_dir: Path) -> list[str]:
         "computer/hud.js",
         "computer/hudState.js",
         "browserStream/capturePage.js",
+        "loadingOverlay.js",
     ):
         target = dist_dir / rel
         if not target.exists():
