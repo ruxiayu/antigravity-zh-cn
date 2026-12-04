@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from typing import Callable
 
-PATCH_VERSION = "2.37.0"
+PATCH_VERSION = "2.38.0"
 REPO_URL = "https://github.com/ruxiayu/antigravity-zh-cn"
 
 PRELOAD_MARKERS = (
@@ -430,6 +430,19 @@ REPLACEMENT_TABLES = {
         ("minimize: 'Minimize',", "minimize: '最小化',"),
         ("maximize: 'Maximize',", "maximize: '最大化',"),
         ("close: 'Close',", "close: '关闭',"),
+    ],
+    "computer/computerTray.js": [
+        ("'An agent needs your confirmation'", "'有 Agent 需要您的确认'"),
+        ("'An agent needs your permission'", "'有 Agent 需要您的权限'"),
+    ],
+    "computer/desktopTrayController.js": [
+        ("needs_confirmation: 'Needs confirmation',", "needs_confirmation: '需要确认',"),
+        ("needs_permission: 'Needs permission',", "needs_permission: '需要权限',"),
+        ("in_control: \"You're in control\",", "in_control: '由您控制',"),
+        ("working: 'Working',", "working: '工作中',"),
+        ("label: 'Review in Hub',", "label: '在工作台中查看',"),
+        ("label: r.status === 'needs_confirmation' ? 'Deny && Stop' : 'Stop',", "label: r.status === 'needs_confirmation' ? '拒绝并停止' : '停止',"),
+        ("label: 'Stop all agents',", "label: '停止所有 Agent',"),
     ],
 }
 
@@ -1285,6 +1298,8 @@ def patch_table_modules(dist_dir: Path) -> list[str]:
         "computer/hudState.js",
         "browserStream/capturePage.js",
         "loadingOverlay.js",
+        "computer/computerTray.js",
+        "computer/desktopTrayController.js",
     ):
         target = dist_dir / rel
         if not target.exists():

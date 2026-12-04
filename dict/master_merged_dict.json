@@ -7064,5 +7064,14 @@
   "2. Screen Recording": "2. 屏幕录制",
   "Side Question Selection": "侧栏提问选中内容",
   "Pin / Unpin Conversation": "置顶 / 取消置顶会话",
-  "Remove from Recent": "从最近记录中移除"
+  "Remove from Recent": "从最近记录中移除",
+  "Device Control and Data Access": "设备控制与数据访问",
+  "Needs confirmation": "需要确认",
+  "Needs permission": "需要权限",
+  "You're in control": "由您控制",
+  "Review in Hub": "在工作台中查看",
+  "Stop all agents": "停止所有 Agent",
+  "Deny & Stop": "拒绝并停止",
+  "An agent needs your confirmation": "有 Agent 需要您的确认",
+  "An agent needs your permission": "有 Agent 需要您的权限"
 }
