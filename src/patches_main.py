@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from typing import Callable
 
-PATCH_VERSION = "2.38.0"
+PATCH_VERSION = "2.40.0"
 REPO_URL = "https://github.com/ruxiayu/antigravity-zh-cn"
 
 PRELOAD_MARKERS = (
@@ -431,6 +431,17 @@ REPLACEMENT_TABLES = {
         ("maximize: 'Maximize',", "maximize: '最大化',"),
         ("close: 'Close',", "close: '关闭',"),
     ],
+    "customWindowControls.js": [
+        ("minimize: 'Minimize',", "minimize: '最小化',"),
+        ("maximize: 'Maximize',", "maximize: '最大化',"),
+        ("close: 'Close',", "close: '关闭',"),
+    ],
+    "remote/sshArgs.js": [
+        (
+            "return 'The remote server is out of date. Reconnect to restart and update it.';",
+            "return '远程服务器版本过旧。请重新连接以重启并更新。';",
+        ),
+    ],
     "computer/computerTray.js": [
         ("'An agent needs your confirmation'", "'有 Agent 需要您的确认'"),
         ("'An agent needs your permission'", "'有 Agent 需要您的权限'"),
@@ -443,6 +454,7 @@ REPLACEMENT_TABLES = {
         ("label: 'Review in Hub',", "label: '在工作台中查看',"),
         ("label: r.status === 'needs_confirmation' ? 'Deny && Stop' : 'Stop',", "label: r.status === 'needs_confirmation' ? '拒绝并停止' : '停止',"),
         ("label: 'Stop all agents',", "label: '停止所有 Agent',"),
+        ("label: 'Stop all desktop agents',", "label: '停止所有桌面 Agent',"),
     ],
 }
 
@@ -609,6 +621,12 @@ def patch_tray(dist_dir: Path) -> None:
             count=1,
         )
 
+    format_fn_rep = """function formatRunningAgentsLabel(count) {
+    return count > 0 ? `${count} 个 Agent 运行中` : '无运行中的 Agent';
+}"""
+    format_fn_pat_v239 = re.compile(
+        r"function\s+formatRunningAgentsLabel\(\s*count\s*\)\s*\{[\s\S]*?running[\s\S]*?\}"
+    )
     count_rep = """if (countItem) {
             countItem.label = count > 0 ? `${count} 个 Agent 运行中` : '无运行中的 Agent';
             tray.setContextMenu(contextMenu);
@@ -623,11 +641,13 @@ def patch_tray(dist_dir: Path) -> None:
         r"if\s*\(\s*countItem\s*\)\s*\{\s*countItem\.label\s*=[\s\S]*?running[\s\S]*?tray\.setContextMenu\(contextMenu\);\s*\}"
     )
     if "个 Agent 运行中" not in text:
-        text, c1 = count_pat_v228.subn(count_rep, text, count=1)
-        if c1 == 0:
-            text, c2 = count_pat_v231.subn(count_rep, text, count=1)
-            if c2 == 0:
-                text = count_pat_generic.sub(count_rep, text, count=1)
+        text, c0 = format_fn_pat_v239.subn(format_fn_rep, text, count=1)
+        if c0 == 0:
+            text, c1 = count_pat_v228.subn(count_rep, text, count=1)
+            if c1 == 0:
+                text, c2 = count_pat_v231.subn(count_rep, text, count=1)
+                if c2 == 0:
+                    text = count_pat_generic.sub(count_rep, text, count=1)
 
     target.write_text(text, encoding="utf-8")
 
@@ -1294,10 +1314,12 @@ def patch_table_modules(dist_dir: Path) -> list[str]:
         "remote/remoteManager.js",
         "remote/disconnectedPage.js",
         "remote/sshPrompts.js",
+        "remote/sshArgs.js",
         "computer/hud.js",
         "computer/hudState.js",
         "browserStream/capturePage.js",
         "loadingOverlay.js",
+        "customWindowControls.js",
         "computer/computerTray.js",
         "computer/desktopTrayController.js",
     ):

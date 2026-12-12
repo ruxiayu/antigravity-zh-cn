@@ -108,6 +108,19 @@
     return false;
   }
 
+  function formatCountUnitSuffix(tail) {
+    if (!tail) return '项';
+    const t = tail.trim();
+    if (!t) return '项';
+    if (/^plugins?$/i.test(t)) return '个插件';
+    if (/^conversations?$/i.test(t)) return '个对话';
+    if (/^items?$/i.test(t)) return '项';
+    if (/^files?$/i.test(t)) return '个文件';
+    if (/^messages?$/i.test(t)) return '条消息';
+    if (/^results?$/i.test(t)) return '条结果';
+    return exactMap.get(t) || lowerMap.get(t.toLowerCase()) || t;
+  }
+
   function translateText(str) {
     if (!str) return str;
     const trimmed = str.trim();
@@ -692,18 +705,16 @@
       const prefixCn = translateText(m[1].trim());
       return replaceTrimmed(str, trimmed, prefixCn + ' — 恢复分栏视图');
     }
-    if ((m = /^See\s+([0-9]+)\s+more(?:\s+(.+))?$/i.exec(normTrimmed))) {
-      if (!m[2]) {
-        return replaceTrimmed(str, trimmed, '展开其余 ' + m[1] + ' 项');
-      }
-      if (/^plugins?$/i.test(m[2].trim())) {
-        return replaceTrimmed(str, trimmed, '展开其余 ' + m[1] + ' 个插件');
-      }
-      const tail = m[2].trim();
-      const tailCn = exactMap.get(tail) || lowerMap.get(tail.toLowerCase()) || tail;
-      return replaceTrimmed(str, trimmed, '展开其余 ' + m[1] + ' ' + tailCn);
+    if ((m = /^(?:See|Show)\s+([0-9]+)\s+more(?:\s+(.+))?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '展开其余 ' + m[1] + ' ' + formatCountUnitSuffix(m[2]));
     }
-    if ((m = /^See\s+(more|less)\s+in\s+(.+)$/i.exec(normTrimmed))) {
+    if ((m = /^(?:See|Show)\s+all\s+([0-9]+)(?:\s+(.+))?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '显示全部 ' + m[1] + ' ' + formatCountUnitSuffix(m[2]));
+    }
+    if ((m = /^Show\s+([0-9]+)\s+(?:less|fewer)(?:\s+(.+))?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '收起 ' + m[1] + ' ' + formatCountUnitSuffix(m[2]));
+    }
+    if ((m = /^(?:See|Show)\s+(more|less)\s+in\s+(.+)$/i.exec(normTrimmed))) {
       return replaceTrimmed(str, trimmed, m[1].toLowerCase() === 'more' ? ('在 ' + m[2] + ' 中查看更多') : ('收起 ' + m[2] + ' 中的更多内容'));
     }
     if ((m = /^Version\s+([0-9]+\.[0-9][A-Za-z0-9.+_-]*)$/i.exec(normTrimmed))) {
@@ -1217,6 +1228,58 @@
       if (trimmed === 'yet. Type one above.' && /No hosts in|当前/i.test(parentText)) {
         node.nodeValue = replaceTrimmed(original, trimmed, '中尚无主机配置，请在上方直接输入。');
         return true;
+      }
+
+      const nextNonEmptySibling = (n) => {
+        let s = n ? n.nextSibling : null;
+        while (s && s.nodeType === 3 && !s.nodeValue.trim()) s = s.nextSibling;
+        return s;
+      };
+      const prevNonEmptySibling = (n) => {
+        let s = n ? n.previousSibling : null;
+        while (s && s.nodeType === 3 && !s.nodeValue.trim()) s = s.previousSibling;
+        return s;
+      };
+
+      if (/^(?:Show|See)$/i.test(trimmed)) {
+        const numSib = nextNonEmptySibling(node);
+        const numText = numSib ? (numSib.nodeType === 3 ? numSib.nodeValue : numSib.textContent) : '';
+        if (numSib && /^[0-9]+$/.test((numText || '').trim())) {
+          const tailSib = nextNonEmptySibling(numSib);
+          if (tailSib && tailSib.nodeType === 3) {
+            const tm = /^(more|less|fewer)(?:\s+(.+))?$/i.exec(tailSib.nodeValue.trim());
+            if (tm) {
+              const isMore = tm[1].toLowerCase() === 'more';
+              let headVal = replaceTrimmed(original, trimmed, isMore ? '展开其余' : '收起');
+              if (!/\s$/.test(headVal) && node.nextSibling === numSib) headVal += ' ';
+              node.nodeValue = headVal;
+              tailSib.nodeValue = (numSib.nextSibling === tailSib ? ' ' : '') + formatCountUnitSuffix(tm[2]);
+              return true;
+            }
+          }
+        }
+      }
+
+      const tailMatch = /^(more|less|fewer)(?:\s+(.+))?$/i.exec(trimmed);
+      if (tailMatch) {
+        const numSib = prevNonEmptySibling(node);
+        const numText = numSib ? (numSib.nodeType === 3 ? numSib.nodeValue : numSib.textContent) : '';
+        if (numSib && /^[0-9]+$/.test((numText || '').trim())) {
+          const headSib = prevNonEmptySibling(numSib);
+          if (headSib && headSib.nodeType === 3) {
+            const headTrimmed = headSib.nodeValue.trim();
+            if (/^(?:Show|See|展开其余|收起)$/i.test(headTrimmed)) {
+              const isMore = tailMatch[1].toLowerCase() === 'more';
+              if (/^(?:Show|See)$/i.test(headTrimmed)) {
+                let headVal = replaceTrimmed(headSib.nodeValue, headTrimmed, isMore ? '展开其余' : '收起');
+                if (!/\s$/.test(headVal) && headSib.nextSibling === numSib) headVal += ' ';
+                headSib.nodeValue = headVal;
+              }
+              node.nodeValue = (numSib.nextSibling === node ? ' ' : '') + formatCountUnitSuffix(tailMatch[2]);
+              return true;
+            }
+          }
+        }
       }
     }
 

@@ -1094,6 +1094,27 @@ checkEq('v237CookieClear', v237CookieClear.textContent, '清除 example.com 的 
 checkEq('v237SiteCleared', v237SiteCleared.textContent, '已清除网站数据： example.com。');
 checkEq('v237SshNoHosts', v237SshNoHosts.textContent, '当前 ~/.ssh/config 中尚无主机配置，请在上方直接输入。');
 
+// Show/See N More & split-node dynamic list expansion/collapse checks
+const showMoreHost = el('div', {}, [
+  el('button', {}, ['Show 27 More']),
+  el('button', {}, ['Show 40 More']),
+  el('button', {}, ['Show 5 more conversations']),
+  el('button', {}, ['Show all 40']),
+  el('button', {}, ['Show 5 less']),
+  el('button', {}, ['Show ', '27', ' More']),
+  el('button', {}, ['Show ', el('span', {}, ['40']), ' More']),
+]);
+rootEl.appendChild(showMoreHost);
+capturedObserver.cb([{ type: 'childList', target: rootEl, addedNodes: [showMoreHost] }]);
+
+checkEq('show27More', showMoreHost.children[0].textContent, '展开其余 27 项');
+checkEq('show40More', showMoreHost.children[1].textContent, '展开其余 40 项');
+checkEq('show5MoreConvs', showMoreHost.children[2].textContent, '展开其余 5 个对话');
+checkEq('showAll40', showMoreHost.children[3].textContent, '显示全部 40 项');
+checkEq('show5Less', showMoreHost.children[4].textContent, '收起 5 项');
+checkEq('show27MoreSplitText', showMoreHost.children[5].textContent, '展开其余 27 项');
+checkEq('show40MoreSplitSpan', showMoreHost.children[6].textContent, '展开其余 40 项');
+
 // Optional main-process verification when --dist-dir is provided (e.g. built from real ASAR)
 if (distDir) {
   const updaterExpectations = blockAutoUpdate
