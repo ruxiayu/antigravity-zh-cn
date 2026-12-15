@@ -1,9 +1,10 @@
-### 本次更新内容（v2.40.1）
+### 本次更新内容（v2.41.1）
 
-- **同步适配 Antigravity v2.40.1 热修复版本，全面向下兼容旧版（`v2.28.2 ~ v2.40.1`）**：
-  - **版本对齐与校验**：确认官方 `v2.40.1` 仅包含语言服务后端（`language_server.exe`）热修复，主进程 `app.asar` 与内嵌前端 WebUI 零结构变动，所有 22 个主进程补丁模块与 7,140 条前端词典 100% 无损兼容。
-  - **多版本兼容保障**：保留 `loadingOverlay.js` 与 `remote/remoteManager.js` 旧版规则，同时生效 `customWindowControls.js` 与 `remote/sshArgs.js` 新版规则，无论是否升级至最新版均可无缝使用。
-- **质量校验**：已完成 **v2.39.0**、**v2.40.0**、**v2.40.1** 三版本补丁注入回归校验、`node --check` 全量 JS 语法检查及 E2E 自动化测试（265 项 DOM 断言 + 7,140 条词典）。
+- **全面适配 Antigravity v2.41.1 大版本更新，向下兼容旧版（`v2.28.2 ~ v2.41.1`）**：
+  - **前端新增词条增量适配**：补充 `Agent Threads`（`智能体线程`）、`Recent Conversations`（`最近对话`）以及差异统计/音频转写提示等新增文案，全量词典扩充至 **7,144 条**。
+  - **主进程与托盘重构兼容校验**：针对 `v2.41.1` 新增独立桌面推流进程（`agy-desktop-rtc.exe`）、重构 `dist/tray.js` Windows 托盘提示及精简内部传输模块，实测全部 22 个主进程补丁模块 **0 警告、0 失效**。
+  - **多版本兼容保障**：继续保留旧版 `loadingOverlay.js` 与 `remote/remoteManager.js` 规则并共存新版 `customWindowControls.js` 与 `remote/sshArgs.js` 规则，未升级至最新版的客户端同样无缝使用。
+- **质量校验**：已完成 **v2.39.0**、**v2.40.1**、**v2.41.1** 三版本补丁注入回归校验、`node --check` 全量 JS 语法检查及 E2E 自动化测试（265 项 DOM 断言 + 7,144 条词典）。
 
 ---
 

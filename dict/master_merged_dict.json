@@ -7138,5 +7138,9 @@
   "Configure the websites the agent can visit or read.": "配置智能体可以访问或读取的网站。",
   "Available AI credits:": "可用 AI 额度：",
   "Open Subagent:": "打开子智能体：",
-  "Message from": "来自以下对象的消息："
+  "Message from": "来自以下对象的消息：",
+  "Agent Threads": "智能体线程",
+  "Recent Conversations": "最近对话",
+  "Diff input exceeds maximum size for line-level stats computation.": "差异内容超出单行统计计算的最大限制。",
+  "Audio transcription session aborted before ready": "音频转写会话在就绪前已中止"
 }

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-> A free, open-source Simplified Chinese localization tool for **Antigravity**. **No Python or Node.js required** with the standalone release—just download, run, and patch (tested on `v2.28.2 ~ v2.40.1`). Original files are backed up automatically so you can restore anytime.
+> A free, open-source Simplified Chinese localization tool for **Antigravity**. **No Python or Node.js required** with the standalone release—just download, run, and patch (tested on `v2.28.2 ~ v2.41.1`). Original files are backed up automatically so you can restore anytime.
 
 ---
 
