@@ -1143,7 +1143,8 @@ if (distDir) {
     }
   }
   const optionalV233Modules = {
-    'remote/remoteManager.js': ["title: '选择 SSH 配置文件'", "title: '停止 SSH 服务'", "title: '重启 SSH 服务'", "title: '麦克风权限'"],
+    'remote/remoteManager.js': ["title: '选择 SSH 配置文件'", "title: '停止 SSH 服务'", "title: '共享主目录'", "title: '麦克风权限'"],
+    'remote/sshArgs.js': ['远程服务器版本过旧。请重新连接以重启并更新。'],
     'remote/disconnectedPage.js': ["reconnect: '重新连接'", "stop: '停止服务'", "close: '关闭'", ": '连接已断开';"],
     'remote/sshPrompts.js': ['>取消</button>', '>继续</button>', "buttons: confirm ? ['是', '否'] : ['取消'],"],
     'computer/hud.js': [
@@ -1153,7 +1154,10 @@ if (distDir) {
         '<button id="stop">停止</button><button id="resume" title="允许智能体再次使用此 Mac。已停止的任务不会重新启动。">再次允许</button>',
       ],
     ],
-    'loadingOverlay.js': ["minimize: '最小化'", "maximize: '最大化'", "close: '关闭'"],
+    'loadingOverlay.js': fs.existsSync(path.join(distDir, 'customWindowControls.js'))
+      ? []
+      : ["minimize: '最小化'", "maximize: '最大化'", "close: '关闭'"],
+    'customWindowControls.js': ["minimize: '最小化'", "maximize: '最大化'", "close: '关闭'"],
   };
   for (const [rel, needles] of Object.entries(optionalV233Modules)) {
     const full = path.join(distDir, rel);

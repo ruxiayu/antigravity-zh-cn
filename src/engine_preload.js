@@ -2242,8 +2242,44 @@
     } catch (_e) {}
   }
 
+  let officialUpdateBtnHooked = false;
+  let officialUpdateApplyInFlight = false;
+
+  function hookOfficialUpdateButtonClick() {
+    if (
+      officialUpdateBtnHooked ||
+      typeof document === 'undefined' ||
+      typeof document.addEventListener !== 'function'
+    ) {
+      return;
+    }
+    const ipc = getIpcRenderer();
+    if (!ipc || typeof ipc.invoke !== 'function') return;
+    officialUpdateBtnHooked = true;
+    document.addEventListener('click', function(ev) {
+      try {
+        const rawTarget = ev && ev.target;
+        const el = rawTarget && rawTarget.nodeType === 1 ? rawTarget : (rawTarget && rawTarget.parentElement);
+        if (!el || typeof el.closest !== 'function') return;
+        const btn = el.closest('[data-testid="app-update-button"]');
+        if (!btn || officialUpdateApplyInFlight) return;
+        officialUpdateApplyInFlight = true;
+        Promise.resolve(ipc.invoke('updater:get-state')).then(function(st) {
+          if (st && st.type === 'available for download') {
+            return ipc.invoke('updater:apply');
+          }
+        }).catch(function() {}).finally(function() {
+          setTimeout(function() { officialUpdateApplyInFlight = false; }, 1200);
+        });
+      } catch (_e) {
+        officialUpdateApplyInFlight = false;
+      }
+    }, true);
+  }
+
   function syncUpdateMetaAndAutoCheck() {
     hookOfficialUpdateToast();
+    hookOfficialUpdateButtonClick();
     if (!bootMetaDone) {
       bootMetaDone = true;
       invokeUpdateIpc('zh-localization:get-meta').then(function(meta) {
