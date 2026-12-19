@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from typing import Callable
 
-PATCH_VERSION = "2.41.3"
+PATCH_VERSION = "2.42.0"
 REPO_URL = "https://github.com/ruxiayu/antigravity-zh-cn"
 
 PRELOAD_MARKERS = (
@@ -193,6 +193,7 @@ const contextMenuDict = {
     'Fork in New Workspace': '在新工作区中创建分支对话',
     'Fork in Current Folder': '在当前文件夹中创建分支对话',
     'Fork in New Git Worktree': '在新建 Git 工作树中创建分支对话',
+    'Fork in New Sandbox': '在新沙箱中创建分支对话',
     'Remove from Recent': '从最近记录中移除',
     'Pin / Unpin Conversation': '置顶 / 取消置顶会话',
     'Hide from Sidebar': '从侧边栏隐藏',
@@ -455,6 +456,15 @@ REPLACEMENT_TABLES = {
         ("label: r.status === 'needs_confirmation' ? 'Deny && Stop' : 'Stop',", "label: r.status === 'needs_confirmation' ? '拒绝并停止' : '停止',"),
         ("label: 'Stop all agents',", "label: '停止所有 Agent',"),
         ("label: 'Stop all desktop agents',", "label: '停止所有桌面 Agent',"),
+    ],
+    "webviewBrowser.js": [
+        ("buttons: ['Allow', 'Block'],", "buttons: ['允许', '阻止'],"),
+        ("title: 'Clipboard access',", "title: '剪贴板访问权限',"),
+        ("message: `${origin} wants to read your clipboard.`,", "message: `${origin} 请求读取您的剪贴板。`,"),
+        (
+            "detail: 'Only allow clipboard access if you expect this site to paste text or data.',",
+            "detail: '仅当您预期此网站需要粘贴文本或数据时才允许访问剪贴板。',",
+        ),
     ],
 }
 
@@ -1322,6 +1332,7 @@ def patch_table_modules(dist_dir: Path) -> list[str]:
         "customWindowControls.js",
         "computer/computerTray.js",
         "computer/desktopTrayController.js",
+        "webviewBrowser.js",
     ):
         target = dist_dir / rel
         if not target.exists():

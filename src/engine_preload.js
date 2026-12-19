@@ -772,6 +772,196 @@
       return replaceTrimmed(str, trimmed, '无法连接到 ' + m[1]);
     }
 
+    // 4.8.1 v2.42.0 新增动态文案 (Computer Use / Remote Control / Chrome Cookie / 插件更新 / 费用 / 暂停环境)
+    if ((m = /^Using computer\s*·\s*(.+?)\s*·\s*Thinking\s*\(([0-9]+)s\)\.{0,3}\u2026?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在使用计算机 · ' + m[1] + ' · 思考中 (' + m[2] + '秒)…');
+    }
+    if ((m = /^Using computer\s*·\s*Thinking\s*\(([0-9]+)s\)\.{0,3}\u2026?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在使用计算机 · 思考中 (' + m[1] + '秒)…');
+    }
+    if ((m = /^Using computer\s*·\s*(.+?)\s*·\s*Thinking\.{0,3}\u2026?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在使用计算机 · ' + m[1] + ' · 思考中…');
+    }
+    if ((m = /^Using computer\s*·\s*(.+?)\s*·\s*(.+?)\s*\(([0-9]+)s\)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在使用计算机 · ' + m[1] + ' · ' + m[2] + ' (' + m[3] + '秒)');
+    }
+    if ((m = /^Using computer\s*·\s*(.+?)\s*\(([0-9]+)s\)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在使用计算机 · ' + m[1] + ' (' + m[2] + '秒)');
+    }
+    if ((m = /^Using computer\s*·\s*(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在使用计算机 · ' + m[1]);
+    }
+    if ((m = /^Using computer\s*\(([0-9]+)s\)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在使用计算机 (' + m[1] + '秒)');
+    }
+    if ((m = /^Foreground action in\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 中的前台操作');
+    }
+    if ((m = /^Confirm action in\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '确认 ' + m[1] + ' 中的操作');
+    }
+    if ((m = /^(.+?)\s+can't be controlled by Computer Use\.\s*Browser Use is disabled by your organization's administrator\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '计算机使用无法控制 ' + m[1] + '。您的组织管理员已停用浏览器使用。');
+    }
+    if ((m = /^(.+?)\s+can't be controlled by Computer Use\.\s*Set up Browser Use in Browser Settings to handle web pages\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '计算机使用无法控制 ' + m[1] + '。请在“浏览器设置”中配置浏览器使用以处理网页。');
+    }
+    if ((m = /^(.+?)\s+can't be controlled by Computer Use\.\s*Browser Use isn't available to handle web pages right now\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '计算机使用无法控制 ' + m[1] + '。浏览器使用目前无法处理网页。');
+    }
+    if ((m = /^Remote active\s*\(([0-9]+)\)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '远程控制活跃 (' + m[1] + ')');
+    }
+    if ((m = /^Expires in\s+(.+)$/i.exec(normTrimmed))) {
+      const dur = formatEnDurationStr(m[1], false) || m[1];
+      return replaceTrimmed(str, trimmed, dur + '后过期');
+    }
+    if ((m = /^Connected\s+([0-9]+)\s+hrs?\s+ago$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 小时前连接');
+    }
+    if ((m = /^Connected\s+([0-9]+)\s+mins?\s+ago$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 分钟前连接');
+    }
+    if ((m = /^([0-9]+)\s+remote devices?\s+connected to this computer\.?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 台远程设备已连接到此计算机。');
+    }
+    if ((m = /^(.+?)\s+connected to this computer\.?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 已连接到此计算机。');
+    }
+    if ((m = /^Unpair\s+(.+?)\s*\(([^)]+)\)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '取消配对 ' + m[1] + ' (' + m[2] + ')');
+    }
+    if ((m = /^Allow for\s+([0-9]+)\s+hours?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '允许 ' + m[1] + ' 小时');
+    }
+    if ((m = /^Allow for\s+([0-9]+)\s+minutes?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '允许 ' + m[1] + ' 分钟');
+    }
+    if ((m = /^Always allow\s+'(.+)'$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '始终允许“' + m[1] + '”');
+    }
+    if ((m = /^Signed by\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '签名者：' + m[1]);
+    }
+    if ((m = /^Imported\s+([0-9]+)\s+cookies?\s+from Chrome(?:\s+(.+?))?\s+and reloaded\s+(.+?)\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '已从 Chrome' + (m[2] ? '（' + m[2] + '）' : ' ') + '导入 ' + m[1] + ' 条 Cookie，并已重新加载 ' + m[3] + '。');
+    }
+    if ((m = /^Imported\s+([0-9]+)\s+cookies?\s+for\s+(.+?)\s+from Chrome(?:\s+(.+?))?\.\s*No cookies found for\s+(.+?)\s+in Chrome\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '已从 Chrome' + (m[3] ? '（' + m[3] + '）' : ' ') + '为 ' + m[2] + ' 导入 ' + m[1] + ' 条 Cookie；未在 Chrome 中找到 ' + m[4] + ' 的 Cookie。');
+    }
+    if ((m = /^Imported\s+([0-9]+)\s+cookies?\s+for\s+(.+?)\s+from Chrome(?:\s+(.+?))?\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '已从 Chrome' + (m[3] ? '（' + m[3] + '）' : ' ') + '为 ' + m[2] + ' 导入 ' + m[1] + ' 条 Cookie。');
+    }
+    if ((m = /^Imported\s+([0-9]+)\s+cookies?\s+from Chrome(?:\s+(.+?))?\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '已从 Chrome' + (m[2] ? '（' + m[2] + '）' : ' ') + '导入 ' + m[1] + ' 条 Cookie。');
+    }
+    if ((m = /^Imported\s+([0-9]+)\s+cookies?\.?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '已导入 ' + m[1] + ' 条 Cookie。');
+    }
+    if ((m = /^Updated\s+([0-9]+)\s+sites?\.\s*No cookies found for\s+(.+?)\s+in Chrome\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '已更新 ' + m[1] + ' 个站点；未在 Chrome 中找到 ' + m[2] + ' 的 Cookie。');
+    }
+    if ((m = /^Updated\s+([0-9]+)\s+sites?;\s*couldn't import\s+(.+?)\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '已更新 ' + m[1] + ' 个站点；无法导入 ' + m[2] + '。');
+    }
+    if ((m = /^Updated\s+([0-9]+)\s+sites?\.?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '已更新 ' + m[1] + ' 个站点。');
+    }
+    if ((m = /^Couldn't import cookies for\s+(.+?)\.\s*Try again\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '无法导入 ' + m[1] + ' 的 Cookie，请重试。');
+    }
+    if ((m = /^([0-9]+)\s+plugin updates?\s+available$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '有 ' + m[1] + ' 项插件更新可用');
+    }
+    if ((m = /^([0-9]+)\s+plugins?\s+auto-updated$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 个插件已自动更新');
+    }
+    if ((m = /^([0-9]+)\s+auto-updated\s*·\s*([0-9]+)\s+needs?\s+setup$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 个已自动更新 · ' + m[2] + ' 个需要设置');
+    }
+    if ((m = /^([0-9]+)\s+auto-updated$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 个已自动更新');
+    }
+    if ((m = /^Updated\s+([0-9]+)\s+plugins?;\s*([0-9]+)\s+paused to review changes$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '已更新 ' + m[1] + ' 个插件；' + m[2] + ' 个已暂停以供审查更改');
+    }
+    if ((m = /^Updated\s+([0-9]+)\s+plugins?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '已更新 ' + m[1] + ' 个插件');
+    }
+    if ((m = /^Update all\s+([0-9]+)\s+plugins?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '更新全部 ' + m[1] + ' 个插件');
+    }
+    if ((m = /^Setup required to finish updating\s+([0-9]+)\s+plugins?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '需要完成设置以结束 ' + m[1] + ' 个插件的更新');
+    }
+    if ((m = /^Setup required to finish updating\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '需要完成设置以结束“' + m[1] + '”的更新');
+    }
+    if ((m = /^([0-9]+)\s+auto-updated plugins?\s+needs?\s+setup$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 个自动更新的插件需要设置');
+    }
+    if ((m = /^Updated\s+(.+?)\s+to\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '已将“' + m[1] + '”更新至 ' + m[2]);
+    }
+    if ((m = /^Updated\s+(.+?);\s*paused to review changes$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '已更新“' + m[1] + '”；已暂停以供审查更改');
+    }
+    if ((m = /^New version\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '新版本 ' + m[1]);
+    }
+    if ((m = /^(Input|Output|Cache):\s*(.+?)\s*\/\s*1M tokens$/i.exec(normTrimmed))) {
+      const lbl = m[1].toLowerCase() === 'input' ? '输入' : (m[1].toLowerCase() === 'output' ? '输出' : '缓存');
+      return replaceTrimmed(str, trimmed, lbl + '：' + m[2] + ' / 1M token');
+    }
+    if ((m = /^Turn:\s*([0-9.,kKmM]+\/[0-9.,kKmM]+(?:\s+\S+)?)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '本轮：' + m[1]);
+    }
+    if ((m = /^Tot:\s*([0-9.,kKmM]+\/[0-9.,kKmM]+(?:\s+\S+)?)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '总计：' + m[1]);
+    }
+    if ((m = /^Cost summary:\s*(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '费用摘要：' + m[1]);
+    }
+    if ((m = /^Resuming environment to load\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在恢复环境以加载 ' + m[1]);
+    }
+    if ((m = /^Resume environment to load\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '恢复环境以加载 ' + m[1]);
+    }
+    if ((m = /^Retry loading\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '重试加载“' + m[1] + '”');
+    }
+    if ((m = /^Unable to load image:\s*(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '无法加载图片：' + m[1]);
+    }
+    if ((m = /^Zoom\s+([0-9]+%),\s*reset to fit$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '缩放 ' + m[1] + '，重置以适应窗口');
+    }
+    if ((m = /^Open\s+(.+?)\s+automation details$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '打开“' + m[1] + '”自动化详情');
+    }
+    if ((m = /^Zipping\s+(.+?)\.{0,3}\u2026?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在压缩 ' + m[1] + '…');
+    }
+    if ((m = /^Searching\s+(.+?)\s+for\s+"(.+)"$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '正在 ' + m[1] + ' 上搜索“' + m[2] + '”');
+    }
+    if ((m = /^Searched\s+(.+?)\s+for\s+"(.+)"$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '已在 ' + m[1] + ' 上搜索“' + m[2] + '”');
+    }
+    if ((m = /^Your network's proxy blocked voice dictation\.\s*Ask your admin to allow connections to\s+(.+?)\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '您的网络代理阻止了语音听写。请联系管理员允许连接到 ' + m[1] + '。');
+    }
+    if ((m = /^Your network blocked voice dictation\.\s*Ask your admin to allow HTTP\/2 to\s+(.+?)\s+and exempt it from TLS inspection\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '您的网络阻止了语音听写。请联系管理员允许到 ' + m[1] + ' 的 HTTP/2 连接并将其排除在 TLS 检查之外。');
+    }
+    if ((m = /^Your network blocked voice dictation\.\s*Ask your admin to allow HTTP\/2 to\s+(.+?)\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '您的网络阻止了语音听写。请联系管理员允许到 ' + m[1] + ' 的 HTTP/2 连接。');
+    }
+    if ((m = /^Your network blocked voice dictation\.\s*Ask your admin to exempt\s+(.+?)\s+from TLS inspection\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '您的网络阻止了语音听写。请联系管理员将 ' + m[1] + ' 排除在 TLS 检查之外。');
+    }
+
     // 4.9 内置技能描述前缀兜底（防止长文本截断或换行差异导致漏译）
     if (/^Comprehensive guide and reference for the Antigravity Customization System\./i.test(collapsed)) {
       return replaceTrimmed(str, trimmed, 'Antigravity 自定义扩展系统的完整指南与技术参考。用于阐述自定义项的工作机制、加载优先级、自动发现机制，并指导技能、规则、插件、钩子及 MCP 服务器创建。');

@@ -1115,6 +1115,42 @@ checkEq('show5Less', showMoreHost.children[4].textContent, '收起 5 项');
 checkEq('show27MoreSplitText', showMoreHost.children[5].textContent, '展开其余 27 项');
 checkEq('show40MoreSplitSpan', showMoreHost.children[6].textContent, '展开其余 40 项');
 
+// v2.42.0 Remote Control / Computer Use / Paused Env / Chrome Cookie / Plugin Update assertions
+const v242Host = el('div', {}, [
+  el('span', {}, ['Stop & send']),
+  el('span', {}, ['Accept suggestion (Tab)']),
+  el('span', {}, ['Environment paused']),
+  el('span', {}, ['One-time Remote Control pairing link']),
+  el('span', {}, ['Using computer · Chrome · Thinking (12s)…']),
+  el('span', {}, ['Using computer · Thinking (5s)…']),
+  el('span', {}, ['Using computer (8s)']),
+  el('span', {}, ['Remote active (2)']),
+  el('span', {}, ['Allow for 2 hours']),
+  el('span', {}, ["Always allow 'git status'"]),
+  el('span', {}, ['Imported 5 cookies from Chrome.']),
+  el('span', {}, ['3 plugin updates available']),
+  el('span', {}, ['Input: $1.25 / 1M tokens']),
+  el('span', {}, ['Resuming environment to load photo.png']),
+  el('span', {}, ['Zoom 150%, reset to fit']),
+]);
+rootEl.appendChild(v242Host);
+capturedObserver.cb([{ type: 'childList', target: rootEl, addedNodes: [v242Host] }]);
+checkEq('v242StopAndSend', v242Host.children[0].textContent, '停止并发送');
+checkEq('v242AcceptSuggestion', v242Host.children[1].textContent, '接受建议 (Tab)');
+checkEq('v242EnvPaused', v242Host.children[2].textContent, '环境已暂停');
+checkEq('v242PairingLink', v242Host.children[3].textContent, '一次性远程控制配对链接');
+checkEq('v242UsingCompAppsThink', v242Host.children[4].textContent, '正在使用计算机 · Chrome · 思考中 (12秒)…');
+checkEq('v242UsingCompThink', v242Host.children[5].textContent, '正在使用计算机 · 思考中 (5秒)…');
+checkEq('v242UsingCompSec', v242Host.children[6].textContent, '正在使用计算机 (8秒)');
+checkEq('v242RemoteActive', v242Host.children[7].textContent, '远程控制活跃 (2)');
+checkEq('v242AllowHours', v242Host.children[8].textContent, '允许 2 小时');
+checkEq('v242AlwaysAllow', v242Host.children[9].textContent, '始终允许“git status”');
+checkEq('v242ImportedCookies', v242Host.children[10].textContent, '已从 Chrome 导入 5 条 Cookie。');
+checkEq('v242PluginUpdates', v242Host.children[11].textContent, '有 3 项插件更新可用');
+checkEq('v242InputPrice', v242Host.children[12].textContent, '输入：$1.25 / 1M token');
+checkEq('v242ResumeLoad', v242Host.children[13].textContent, '正在恢复环境以加载 photo.png');
+checkEq('v242ZoomFit', v242Host.children[14].textContent, '缩放 150%，重置以适应窗口');
+
 // Optional main-process verification when --dist-dir is provided (e.g. built from real ASAR)
 if (distDir) {
   const updaterExpectations = blockAutoUpdate
@@ -1158,6 +1194,7 @@ if (distDir) {
       ? []
       : ["minimize: '最小化'", "maximize: '最大化'", "close: '关闭'"],
     'customWindowControls.js': ["minimize: '最小化'", "maximize: '最大化'", "close: '关闭'"],
+    'webviewBrowser.js': ["title: '剪贴板访问权限'", "buttons: ['允许', '阻止']"],
   };
   for (const [rel, needles] of Object.entries(optionalV233Modules)) {
     const full = path.join(distDir, rel);

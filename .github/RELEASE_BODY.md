@@ -1,10 +1,11 @@
-### 本次更新内容（v2.41.3）
+### 本次更新内容（v2.42.0）
 
-- **同步适配 Antigravity v2.41.3 热修复版本，全面向下兼容旧版（`v2.28.2 ~ v2.41.3`）**：
-  - **版本对齐与全量核验**：核验官方 `v2.41.3` 相对 `v2.41.1` 仅包含 `language_server.exe` 后端 OAuth Token 热修及企业端 `generativeUi` 特性门控放开，主进程 `app.asar` 与内嵌前端 WebUI 零新增英文文案，全部 22 个主进程补丁模块与 7,144 条前端词典 100% 无损兼容。
-  - **修复拦截更新模式下点击右上角「有可用更新」无响应的问题**：当使用选项 `[2]`（`--block-auto-update`）关闭后台静默下载时，官方前端在 `available for download` 状态下不会主动触发下载；本次在 `engine_preload.js` 补充 `[data-testid="app-update-button"]` 点击兜底桥接，点击后即刻拉起 `updater:apply` 开始下载并展示实时进度条，下载完成后自动安装重启。
-  - **多版本兼容保障**：继续保留旧版 `loadingOverlay.js` 与 `remote/remoteManager.js` 规则并共存新版 `customWindowControls.js` 与 `remote/sshArgs.js` 规则，未升级至最新版的客户端同样无缝使用。
-- **质量校验**：已完成 **v2.39.0**、**v2.40.1**、**v2.41.1**、**v2.41.3** 四版本补丁注入回归校验、`node --check` 全量 JS 语法检查及 E2E 自动化测试（265 项 DOM 断言 + 7,144 条词典）。
+- **全面适配 Antigravity v2.42.0 大版本更新，向下兼容旧版（`v2.28.2 ~ v2.42.0`）**：
+  - **185 条新增静态词条全量汉化（词典扩充至 7,329 条）**：完整覆盖 v2.42.0 新增的 **Remote Control 跨设备扫码配对**、**Computer Use 桌面控制与浏览器策略提示**、**原生语音音频直传 Gemini**、**沙箱环境暂停与一键恢复**、**插件组合包自动更新与自定义 MCP 服务器**、**Chrome Cookie 导入与统一权限域**、**`Stop & send` 打断即发**及 **Tab 建议采纳**等全部新功能文案（包括约 100 条官方内置 `zh-CN` 尚未翻译的新增英文文案）。
+  - **新增 35+ 条 v2.42.0 动态正则模板**：支持 `Using computer · ...` 实时状态胶囊、`Remote active (N)` / `Expires in ...` 配对倒计时、`Allow for N hours/minutes` / `Always allow '...'` 授权选项、`Imported N cookies from Chrome` 导入反馈、插件批量更新与 `Input/Output/Cache / 1M tokens` 费用统计动态汉化。
+  - **主进程补丁同步扩展（23 个模块）**：新增 `dist/webviewBrowser.js` 原生「剪贴板访问权限」确认弹窗汉化，以及右键菜单新增项 `Fork in New Sandbox`（`在新沙箱中创建分支对话`）；完整兼容 v2.42.0 重构的 `desktopHelperDriver`、`computerTray.js` 与 `updater.js`。
+  - **多版本兼容保障**：继续保留旧版规则并共存新版模块，未升级至最新版的客户端同样无缝使用。
+- **质量校验**：已完成 **v2.39.0**、**v2.40.1**、**v2.41.3**、**v2.42.0** 四版本补丁注入回归校验、`node --check` 全量 JS 语法检查及 E2E 自动化测试（280 项 DOM 断言 + 13 个主进程模块 + 7,329 条词典）。
 
 ---
 
