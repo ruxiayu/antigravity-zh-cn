@@ -52,6 +52,8 @@
   工具仅在本地修改界面显示文本，**不修改任何账号逻辑，也不上传任何本机数据**（设置页的更新检查默认每天仅向 GitHub 请求一次最新版本号，可在开关中随时关闭）。
 - **工具菜单里选项 `[1]` 和 `[2]` 有什么区别？**
   选 **`[1]`（推荐）** 会正常保留 Antigravity 右上角的官方「更新可用」一键升级功能；选 **`[2]`** 则禁止后台自动下载官方更新，仅在你主动点击后才下载。
+- **Antigravity 官方好像已经内置中文包了，和本汉化工具是什么关系？**
+  自 `v2.42.0` 起，官方客户端已内置前端多语言包（含 `i18n/zh-CN.json`），但目前受服务端灰度开关 `enable-i18n` 控制尚未全量放开，且 Electron 桌面壳子（顶部菜单、右键菜单、托盘、Passkey/剪贴板/SSH 弹窗）与刚上线的两百余条新功能文案仍为英文。本工具现已采用 **「官方中文词库融合 + 社区补缺」双层机制**：安全吸收官方 `zh-CN.json` 译文扩充至 **9,325 条词典**，同时完整补齐官方未译新功能文案与 **23 个桌面主进程模块**；即便未来你的账号开启了官方原生中文，本工具也会自动跳过已汉化文本、无感兜底官方漏译与原生桌面菜单，完全不冲突。
 
 ---
 
@@ -90,7 +92,7 @@ node tests/verify_e2e.js --dist-dir "/path/to/extracted/dist"
 
 ### 4. 核心实现与目录结构
 
-- 内置 **7,066 条** UI 词典（`dict/master_merged_dict.json`），覆盖前端动态 DOM / Shadow DOM（`src/engine_preload.js`）与 Electron 主进程菜单、托盘、右键菜单、更新器及 Passkey 提示（`src/patches_main.py`）。
+- 内置 **9,325 条** UI 词典（`dict/master_merged_dict.json`，融合官方 `i18n/zh-CN.json` 译文并补齐官方未译新词），覆盖前端动态 DOM / Shadow DOM（`src/engine_preload.js`）与 Electron 主进程 23 个模块（菜单、托盘、右键菜单、更新器、剪贴板与 Passkey 弹窗等，`src/patches_main.py`）。
 - 内置纯 Python ASAR 编解码器（`src/asar_codec.py`），支持 SHA-256 完整性校验，普通用户无需安装 Node.js。
 
 ```text

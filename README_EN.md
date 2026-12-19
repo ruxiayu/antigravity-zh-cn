@@ -52,6 +52,8 @@ Download the binary for your OS from [**GitHub Releases**](../../releases):
   It only modifies local UI strings, ships no proprietary binaries, and sends no local telemetry (the optional in-app update check makes at most one read-only GitHub Releases API request per day and can be toggled off anytime).
 - **What is the difference between menu `[1]` and `[2]`?**
   **`[1]` (Recommended)** keeps Antigravity's built-in top-right official update button working normally; **`[2]`** blocks background auto-downloads until you click to update manually.
+- **Does Antigravity have built-in Chinese now? How does this tool relate to it?**
+  Starting with `v2.42.0`, Antigravity bundles an official frontend `i18n/zh-CN.json` pack behind a server-side rollout flag (`enable-i18n`), while 200+ newly shipped UI strings and all Electron desktop shell modules (native menus, context menus, tray, Passkey/clipboard/SSH dialogs) remain English. This patcher now uses a **hybrid "Official zh-CN Fusion + Gap-Filling" approach**: it safely merges verified official static translations into a **9,325-entry** dictionary while filling untranslated new features and patching **23 main-process modules**. Even if official Chinese is later enabled on your account, the DOM engine skips already-Chinese text automatically and seamlessly complements missing strings and native desktop menus.
 
 ---
 
@@ -89,7 +91,7 @@ node tests/verify_e2e.js --dist-dir "/path/to/extracted/dist"
 
 ### 4. Architecture Overview
 
-- Includes a **7,066-entry** UI dictionary (`dict/master_merged_dict.json`), a dynamic Shadow DOM & regex translation engine (`src/engine_preload.js`), native main-process patches (`src/patches_main.py`), and a pure-Python ASAR codec (`src/asar_codec.py`) with SHA-256 verification.
+- Includes a **9,325-entry** UI dictionary (`dict/master_merged_dict.json`, fusing official `i18n/zh-CN.json` translations with gap-filling for untranslated features), a dynamic Shadow DOM & regex translation engine (`src/engine_preload.js`), **23** native main-process module patches (`src/patches_main.py`), and a pure-Python ASAR codec (`src/asar_codec.py`) with SHA-256 verification.
 
 </details>
 

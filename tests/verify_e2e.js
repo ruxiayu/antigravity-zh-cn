@@ -1132,6 +1132,11 @@ const v242Host = el('div', {}, [
   el('span', {}, ['Input: $1.25 / 1M tokens']),
   el('span', {}, ['Resuming environment to load photo.png']),
   el('span', {}, ['Zoom 150%, reset to fit']),
+  el('span', {}, ['Taking Screenshot']),
+  el('span', {}, ['Expand table']),
+  el('span', {}, ['The agent is waiting for your input.']),
+  el('span', {}, ['Reading terminal:']),
+  el('span', {}, ['Open Source Code']),
 ]);
 rootEl.appendChild(v242Host);
 capturedObserver.cb([{ type: 'childList', target: rootEl, addedNodes: [v242Host] }]);
@@ -1150,6 +1155,11 @@ checkEq('v242PluginUpdates', v242Host.children[11].textContent, '有 3 项插件
 checkEq('v242InputPrice', v242Host.children[12].textContent, '输入：$1.25 / 1M token');
 checkEq('v242ResumeLoad', v242Host.children[13].textContent, '正在恢复环境以加载 photo.png');
 checkEq('v242ZoomFit', v242Host.children[14].textContent, '缩放 150%，重置以适应窗口');
+checkEq('v242OfficialScreenshot', v242Host.children[15].textContent, '正在截屏');
+checkEq('v242OfficialExpandTable', v242Host.children[16].textContent, '展开表格');
+checkEq('v242OfficialAgentWait', v242Host.children[17].textContent, '智能体正在等待您的输入。');
+checkEq('v242OfficialReadingTerm', v242Host.children[18].textContent, '正在读取终端：');
+checkEq('v242OfficialOpenSrc', v242Host.children[19].textContent, '打开源代码');
 
 // Optional main-process verification when --dist-dir is provided (e.g. built from real ASAR)
 if (distDir) {
