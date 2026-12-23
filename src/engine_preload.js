@@ -962,6 +962,73 @@
       return replaceTrimmed(str, trimmed, '您的网络阻止了语音听写。请联系管理员将 ' + m[1] + ' 排除在 TLS 检查之外。');
     }
 
+    // 4.8.5 v2.43.0 新增动态文案（自定义插件市场 / 跨应用导入 / PDF 与媒体限制 / 云端设备 / 限额与企业计费）
+    if ((m = /^Marketplace:\s*(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '插件市场：' + m[1]);
+    }
+    if ((m = /^Could not add marketplace:\s*(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '无法添加插件市场：' + m[1]);
+    }
+    if ((m = /^(.+?)\s+has not synced yet\.\s*Its plugins show up here once it has\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 尚未同步。同步后，其中的插件会显示在此处。');
+    }
+    if ((m = /^Import from\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '从 ' + m[1] + ' 导入');
+    }
+    if ((m = /^Imported\s+([0-9]+)\s+items?\.?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '已导入 ' + m[1] + ' 项内容。');
+    }
+    if ((m = /^([0-9]+)\s+chats?\s+(?:was|were)\s+already imported and\s+(?:was|were)\s+skipped\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 个对话此前已导入，已跳过。');
+    }
+    if ((m = /^Could not import cookies for\s+(.+?)\.?$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '无法为 ' + m[1] + ' 导入 Cookie。');
+    }
+    if ((m = /^Import cookies for\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '导入 ' + m[1] + ' 的 Cookie');
+    }
+    if ((m = /^Import cookies from Chrome\s*\((.+)\)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '从 Chrome 导入 Cookie (' + m[1] + ')');
+    }
+    if ((m = /^Imported\s+([0-9]+)\s+cookies?\s+for\s+([0-9]+)\s+sites?;\s*couldn't import\s+(.+?)\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '已为 ' + m[2] + ' 个网站导入 ' + m[1] + ' 条 Cookie；无法导入 ' + m[3] + '。');
+    }
+    if ((m = /^Successfully imported project:\s*(.+?)\s+from AI Studio$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '已成功从 AI Studio 导入项目：' + m[1]);
+    }
+    if ((m = /^PDF file size exceeds\s+([0-9.]+)\s*MB limit$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, 'PDF 文件大小超过 ' + m[1] + ' MB 上限');
+    }
+    if ((m = /^Total media size exceeds\s+([0-9.]+)\s*MB limit$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '媒体总大小超过 ' + m[1] + ' MB 上限');
+    }
+    if ((m = /^Unable to load PDF:\s*(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '无法加载 PDF：' + m[1]);
+    }
+    if ((m = /^Enlarged media:\s*(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '放大的媒体：' + m[1]);
+    }
+    if ((m = /^User uploaded media\s+([0-9]+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '用户上传的媒体 ' + m[1]);
+    }
+    if ((m = /^Available to your cloud conversations as\s+(.+)$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, '可供您的云端对话使用（显示为“' + m[1] + '”）');
+    }
+    if ((m = /^(.+?)\s+Sends immediately$/i.exec(normTrimmed))) {
+      return replaceTrimmed(str, trimmed, m[1] + ' 立即发送');
+    }
+    if ((m = /^You have hit your 5-hour limit,\s*it will refresh in\s+(.+?)\.\s*Contact your administrator for pay-as-you-go overages\.?$/i.exec(collapsed))) {
+      const dur = formatEnDurationStr(m[1], false) || m[1];
+      return replaceTrimmed(str, trimmed, '您已达到 5 小时限额，将在 ' + dur + '后刷新。如需使用随用随付超额用量，请联系您的管理员。');
+    }
+    if ((m = /^You have hit your weekly limit,\s*it refreshes in\s+(.+?)\.\s*Contact your administrator for pay-as-you-go overages\.?$/i.exec(collapsed))) {
+      const dur = formatEnDurationStr(m[1], false) || m[1];
+      return replaceTrimmed(str, trimmed, '您已达到每周限额，将在 ' + dur + '后刷新。如需使用随用随付超额用量，请联系您的管理员。');
+    }
+    if ((m = /^Billing is not enabled for your organization\.\s*Please ask your administrator to review billing in the Gemini Admin Console at\s+(.+?)\.?$/i.exec(collapsed))) {
+      return replaceTrimmed(str, trimmed, '您的组织尚未启用计费功能。请联系管理员前往 Gemini 管理控制台（' + m[1] + '）查看计费设置。');
+    }
+
     // 4.9 内置技能描述前缀兜底（防止长文本截断或换行差异导致漏译）
     if (/^Comprehensive guide and reference for the Antigravity Customization System\./i.test(collapsed)) {
       return replaceTrimmed(str, trimmed, 'Antigravity 自定义扩展系统的完整指南与技术参考。用于阐述自定义项的工作机制、加载优先级、自动发现机制，并指导技能、规则、插件、钩子及 MCP 服务器创建。');

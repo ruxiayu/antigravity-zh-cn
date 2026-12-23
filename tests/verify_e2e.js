@@ -1161,6 +1161,64 @@ checkEq('v242OfficialAgentWait', v242Host.children[17].textContent, '智能体�
 checkEq('v242OfficialReadingTerm', v242Host.children[18].textContent, '正在读取终端：');
 checkEq('v242OfficialOpenSrc', v242Host.children[19].textContent, '打开源代码');
 
+// v2.43.0 Custom Marketplaces / Response Language / AI App Import / Cloud Device / Holiday Gift / PDF & Media assertions
+const v243Host = el('div', {}, [
+  el('span', {}, ['Add a marketplace']),
+  el('span', {}, ['Built-in marketplace']),
+  el('span', {}, ['Response Language']),
+  el('span', {}, ['Import from another AI app']),
+  el('span', {}, ['Allow cloud conversations to access this device']),
+  el('span', {}, ['Remote Computer Permissions']),
+  el('span', {}, ['Saved memories']),
+  el('span', {}, ['A holiday reset, on us']),
+  el('span', {}, ['Your Gemini usage limits have been reset!']),
+  el('span', {}, ['Hide holiday hat']),
+  el('span', {}, ['Loading PDF viewer']),
+  el('span', {}, ['Unable to load PDF viewer.']),
+  el('span', {}, ['Code search is only available for local workspaces.']),
+  el('span', {}, ['Marketplace: Community Hub']),
+  el('span', {}, ['Could not add marketplace: Network timeout']),
+  el('span', {}, ['My Market has not synced yet. Its plugins show up here once it has.']),
+  el('span', {}, ['Search for "figma" in the Marketplace']),
+  el('span', {}, ['Import from Cursor']),
+  el('span', {}, ['Imported 12 items.']),
+  el('span', {}, ['3 chats were already imported and were skipped.']),
+  el('span', {}, ['PDF file size exceeds 50MB limit']),
+  el('span', {}, ['Unable to load PDF: Corrupted file']),
+  el('span', {}, ['Available to your cloud conversations as My-Workstation']),
+  el('span', {}, ['Ctrl+Enter Sends immediately']),
+  el('span', {}, ['You have hit your 5-hour limit, it will refresh in 2h 15m. Contact your administrator for pay-as-you-go overages.']),
+  el('span', {}, ['Billing is not enabled for your organization. Please ask your administrator to review billing in the Gemini Admin Console at https://admin.google.com.']),
+]);
+rootEl.appendChild(v243Host);
+capturedObserver.cb([{ type: 'childList', target: rootEl, addedNodes: [v243Host] }]);
+checkEq('v243AddMarketplace', v243Host.children[0].textContent, '添加插件市场');
+checkEq('v243BuiltinMarketplace', v243Host.children[1].textContent, '内置插件市场');
+checkEq('v243ResponseLanguage', v243Host.children[2].textContent, '回复语言');
+checkEq('v243ImportAiApp', v243Host.children[3].textContent, '从其他 AI 应用导入');
+checkEq('v243CloudDeviceAccess', v243Host.children[4].textContent, '允许云端对话访问此设备');
+checkEq('v243RemoteCompPerm', v243Host.children[5].textContent, '远程电脑权限');
+checkEq('v243SavedMemories', v243Host.children[6].textContent, '已保存的记忆');
+checkEq('v243HolidayReset', v243Host.children[7].textContent, '节日配额重置，由我们赠予');
+checkEq('v243HolidayLimitsReset', v243Host.children[8].textContent, '您的 Gemini 用量限额已重置！');
+checkEq('v243HideHolidayHat', v243Host.children[9].textContent, '隐藏节日帽');
+checkEq('v243LoadingPdf', v243Host.children[10].textContent, '正在加载 PDF 查看器');
+checkEq('v243UnablePdf', v243Host.children[11].textContent, '无法加载 PDF 查看器。');
+checkEq('v243CodeSearchLocal', v243Host.children[12].textContent, '代码搜索仅适用于本地工作区。');
+checkEq('v243DynMarketplace', v243Host.children[13].textContent, '插件市场：Community Hub');
+checkEq('v243DynAddMarketErr', v243Host.children[14].textContent, '无法添加插件市场：Network timeout');
+checkEq('v243DynMarketNotSynced', v243Host.children[15].textContent, 'My Market 尚未同步。同步后，其中的插件会显示在此处。');
+checkEq('v243DynSearchMarket', v243Host.children[16].textContent, '在应用市场中搜索“figma”');
+checkEq('v243DynImportFrom', v243Host.children[17].textContent, '从 Cursor 导入');
+checkEq('v243DynImportedItems', v243Host.children[18].textContent, '已导入 12 项内容。');
+checkEq('v243DynChatsSkipped', v243Host.children[19].textContent, '3 个对话此前已导入，已跳过。');
+checkEq('v243DynPdfSizeLimit', v243Host.children[20].textContent, 'PDF 文件大小超过 50 MB 上限');
+checkEq('v243DynPdfLoadErr', v243Host.children[21].textContent, '无法加载 PDF：Corrupted file');
+checkEq('v243DynCloudAs', v243Host.children[22].textContent, '可供您的云端对话使用（显示为“My-Workstation”）');
+checkEq('v243DynSendImm', v243Host.children[23].textContent, 'Ctrl+Enter 立即发送');
+checkEq('v243Dyn5hPayg', v243Host.children[24].textContent, '您已达到 5 小时限额，将在 2小时15分钟后刷新。如需使用随用随付超额用量，请联系您的管理员。');
+checkEq('v243DynBillingDisabled', v243Host.children[25].textContent, '您的组织尚未启用计费功能。请联系管理员前往 Gemini 管理控制台（https://admin.google.com）查看计费设置。');
+
 // Optional main-process verification when --dist-dir is provided (e.g. built from real ASAR)
 if (distDir) {
   const updaterExpectations = blockAutoUpdate
@@ -1204,7 +1262,10 @@ if (distDir) {
       ? []
       : ["minimize: '最小化'", "maximize: '最大化'", "close: '关闭'"],
     'customWindowControls.js': ["minimize: '最小化'", "maximize: '最大化'", "close: '关闭'"],
-    'webviewBrowser.js': ["title: '剪贴板访问权限'", "buttons: ['允许', '阻止']"],
+    'webviewBrowser.js': fs.existsSync(path.join(distDir, 'webviewBrowser.js')) &&
+      /read your clipboard|读取您的剪贴板/.test(fs.readFileSync(path.join(distDir, 'webviewBrowser.js'), 'utf8'))
+      ? ["title: '剪贴板访问权限'", "buttons: ['允许', '阻止']"]
+      : [],
   };
   for (const [rel, needles] of Object.entries(optionalV233Modules)) {
     const full = path.join(distDir, rel);
